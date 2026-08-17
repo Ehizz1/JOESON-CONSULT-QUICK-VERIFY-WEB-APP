@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Quick Verify — professional digital identity verification experience." />
+  <title>Quick Verify | Secure Identity Verification</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+ </head>
+<body>
+
+  <nav class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#home" aria-label="Quick Verify home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="23" height="23" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2.8 20 6v5.6c0 4.7-3.2 8.3-8 9.6-4.8-1.3-8-4.9-8-9.6V6l8-3.2Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m8.4 12.1 2.3 2.3 4.9-5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        QuickVerify
+      </a>
+
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#verify">Verify</a>
+        {% if is_logged_in %}
+        <a href="#verify">Verify NIN</a>
+        <form method="post" action="/logout" style="margin:0;">
+          <button type="submit" class="nav-cta" style="border:0;">Logout</button>
+        </form>
+      {% else %}
+        <a href="/auth">Login</a>
+        <a class="nav-cta" href="/auth">Sign Up</a>
+      {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow fade-up">
+            <span class="dot"></span>
+            Secure identity verification
+          </div>
+
+          <h1 class="fade-up delay-1">
+            Verify identity with
+            <span class="gradient-text">confidence.</span>
+          </h1>
+
+          <p class="hero-copy fade-up delay-2">
+            Quick Verify provides a fast, secure and reliable way to verify National Identification Numbers and confirm customer identity with confidence.
+          </p>
+
+          <div class="hero-actions fade-up delay-3">
+            <a href="{% if is_logged_in %}#verify{% else %}/auth{% endif %}" class="btn btn-primary">
+              Verify Identity
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="#features" class="btn btn-secondary">
+              Explore Platform
+            </a>
+          </div>
+
+          <div class="trust-row fade-up delay-3">
+            <span><i class="check">✓</i> Secure verification</span>
+            <span><i class="check">✓</i> Protected transactions</span>
+            <span><i class="check">✓</i> Fast response</span>
+          </div>
+        </div>
+
+        <div class="hero-visual fade-up delay-2">
+          <span class="orb one"></span>
+          <span class="orb two"></span>
+
+          <div class="verify-card">
+            <div class="card-top">
+              <small>Quick VERIFY • DIGITAL ID</small>
+              <h3>Identity Verification</h3>
+
+              <div class="mini-id">
+                <div class="avatar">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.7"/>
+                    <path d="M4.5 20c1-4.2 3.5-6.3 7.5-6.3s6.5 2.1 7.5 6.3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="id-lines">
+                  <div class="id-line"></div>
+                  <div class="id-line"></div>
+                  <div class="id-line"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-body">
+              <div class="status-box">
+                <div class="status-left">
+                  <div class="shield-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 3 19 6v5c0 4.3-2.8 7.5-7 8.8C7.8 18.5 5 15.3 5 11V6l7-3Z" stroke="currentColor" stroke-width="1.7"/>
+                      <path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="status-title">Secure verification</div>
+                    <div class="status-sub">Protected identity check</div>
+                  </div>
+                </div>
+                <div class="status-pill">Secure</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="floating-stat">
+            <strong>Fast & Secure</strong>
+            <p>A streamlined verification experience built for speed and confidence.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="features">
+      <div class="container">
+        <div class="section-heading fade-up">
+          <div class="eyebrow"><span class="dot"></span> Why Quick Verify</div>
+          <h2>Simple. Secure. Reliable.</h2>
+          <p>
+            Verify customer identity quickly with a professional platform designed for individuals, businesses and organisations that value speed, security and accuracy.
+          </p>
+        </div>
+
+        <div class="features">
+          <article class="feature-card fade-up">
+            <div class="feature-icon">✓</div>
+            <h3>Fast Verification</h3>
+            <p>Complete NIN verification in just a few steps and receive a clear verification result without unnecessary delays.</p>
+          </article>
+
+          <article class="feature-card fade-up delay-1">
+            <div class="feature-icon">⌁</div>
+            <h3>Secure & Confidential</h3>
+            <p>Your verification requests are handled through a secure process designed to protect sensitive identity information.</p>
+          </article>
+
+          <article class="feature-card fade-up delay-2">
+            <div class="feature-icon">✦</div>
+            <h3>Available Anywhere</h3>
+            <p>Access Quick Verify conveniently from your phone, tablet or computer with a seamless experience across devices.</p>
+          </article>
+
+          <article class="feature-card fade-up">
+            <div class="feature-icon">↗</div>
+            <h3>Reliable Verification</h3>
+            <p>Submit verification requests with confidence and receive a clear status and unique transaction reference for each check.</p>
+          </article>
+
+          <article class="feature-card fade-up delay-1">
+            <div class="feature-icon">▦</div>
+            <h3>Verification Records</h3>
+            <p>Keep track of completed verification requests using unique transaction references for easier record keeping and support.</p>
+          </article>
+
+          <article class="feature-card fade-up delay-2">
+            <div class="feature-icon">◎</div>
+            <h3>Clear Results</h3>
+            <p>Receive straightforward verification feedback so you can make informed decisions quickly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verify">
+      <div class="container verification-section">
+        <div class="verification-copy fade-up">
+          <div class="eyebrow"><span class="dot"></span> Verify NIN</div>
+          <h2>Verify identity in seconds.</h2>
+          <p>
+            Enter the National Identification Number below to begin a secure verification request. Quick Verify makes identity confirmation simple, professional and efficient.
+          </p>
+
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">01</div>
+              <div><strong>Enter NIN</strong><span>Provide the valid 11-digit National Identification Number.</span></div>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <div><strong>Confirm Information</strong><span>Confirm that you are authorised to submit the information for verification.</span></div>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <div><strong>Get Verification Result</strong><span>Receive a clear verification status together with a unique transaction reference.</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-card fade-up delay-1">
+          {% if is_logged_in %}
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:8px;">
+            <div>
+              <h3>NIN Verification</h3>
+              <p style="margin:8px 0 0;color:var(--muted);">Welcome, {{ user_name }}. Enter the required information below to verify an identity securely.</p>
+            </div>
+            
+          </div>
+
+          <form id="verifyForm" novalidate>
+            <div class="field">
+              <label for="nin">National Identification Number (NIN)</label>
+              <div class="input-wrap">
+                <input
+                  id="nin"
+                  name="nin"
+                  type="password"
+                  inputmode="numeric"
+                  maxlength="11"
+                  autocomplete="off"
+                  placeholder="Enter 11-digit NIN"
+                  aria-describedby="ninHint"
+                  required
+                />
+                <span class="input-icon" id="toggleNin" role="button" tabindex="0" aria-label="Show or hide NIN">••</span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="verificationType">Verification type</label>
+              <select id="verificationType" name="verification_type">
+                <option value="basic">Basic identity check</option>
+                
+              </select>
+            </div>
+
+            <label class="consent">
+              <input type="checkbox" id="consent" />
+              <span>
+                I confirm that I am authorised to submit this information for identity verification.
+              </span>
+            </label>
+
+            <button class="btn btn-primary full" id="submitBtn" type="submit">
+              <span class="loader" aria-hidden="true"></span>
+              <span class="btn-text">Verify NIN</span>
+            </button>
+
+            <div class="form-note" id="ninHint">
+              <span>🔒</span>
+              <span>Your information is handled securely and used only for the purpose of processing this verification request.</span>
+            </div>
+          </form>
+
+          <div class="result" id="resultBox" aria-live="polite"></div>
+          {% else %}
+          <div style="text-align:center;padding:20px 8px 8px;">
+            <div style="width:72px;height:72px;border-radius:22px;background:var(--green-100);color:var(--green-800);display:grid;place-items:center;margin:0 auto 20px;">
+              <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+                <rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3 style="font-size:1.65rem;margin-bottom:10px;">Sign in to continue</h3>
+            <p style="max-width:440px;margin:0 auto 24px;color:var(--muted);line-height:1.7;">
+              To protect your verification activity and keep your records secure, you need a Quick Verify account before you can submit a NIN verification request.
+            </p>
+            <a href="/auth" class="btn btn-primary full">Login or Create Account</a>
+            <p style="font-size:.78rem;color:var(--muted);margin:14px 0 0;">It only takes a moment to get started.</p>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="security">
+      <div class="container">
+        <div class="security-banner fade-up">
+          <div>
+            <h3>Your identity. Protected.</h3>
+            <p>
+              We are committed to providing a secure and dependable identity verification experience while protecting the information entrusted to our platform.
+            </p>
+          </div>
+          <div class="security-badge">
+            <small>BUILT ON</small>
+            <strong>Trust</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-container footer-content">
+
+        <!-- Quick Verify -->
+        <div class="footer-about">
+
+            <a href="/" class="footer-logo">
+                <span class="footer-logo-icon">✓</span>
+
+                <span>
+                    Quick<span class="footer-logo-green">Verify</span>
+                </span>
+            </a>
+
+            <p>
+                Quick Verify provides a simple and secure platform for
+                identity verification, helping individuals and organisations
+                confirm NIN information quickly and reliably.
+            </p>
+
+        </div>
+
+
+        <!-- Helpful Links -->
+        <div class="footer-column">
+
+            <h3>Helpful Links</h3>
+
+            <ul>
+                <li>
+                    <a href="#about">About</a>
+                </li>
+
+                <li>
+                    <a href="/auth">NIN Verification</a>
+                </li>
+
+                <li>
+                    <a href="#contact">Contact</a>
+                </li>
+            </ul>
+
+        </div>
+
+
+        <!-- Services -->
+        <div class="footer-column">
+
+            <h3>Our Services</h3>
+
+            <ul>
+                <li>
+                    <a href="#verify">Identity Verification</a>
+                </li>
+
+                <li>
+                    <a href="#security">Data Security</a>
+                </li>
+
+                <li>
+                    <a href="/auth">NIN Verification</a>
+                </li>
+            </ul>
+
+        </div>
+
+
+        <!-- Social Media -->
+        <div class="footer-column">
+
+            <h3>Connect with us</h3>
+
+            <ul>
+                <li>
+                    <a href="#">Facebook</a>
+                </li>
+
+                <li>
+                    <a href="#">Twitter</a>
+                </li>
+
+                <li>
+                    <a href="#">YouTube</a>
+                </li>
+            </ul>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bottom Copyright -->
+    <div class="footer-bottom">
+
+        <div class="footer-container">
+
+            Copyright ©
+            <span id="footerYear"></span>
+            All Rights Reserved by
+            <strong>Quick Verify Services</strong>
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<script>
+    // Automatically displays the current year
+    document.getElementById("footerYear").textContent =
+        new Date().getFullYear();
+</script>
+  <script>
+    // Fade-in
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".fade-up").forEach((el) => observer.observe(el));
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // NIN show/hide
+    const ninInput = document.getElementById("nin");
+    const toggleNin = document.getElementById("toggleNin");
+
+    function toggleNinVisibility() {
+      ninInput.type = ninInput.type === "password" ? "text" : "password";
+      toggleNin.textContent = ninInput.type === "password" ? "••" : "◉";
+    }
+
+    if (toggleNin && ninInput) {
+    toggleNin.addEventListener("click", toggleNinVisibility);
+    toggleNin.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleNinVisibility();
+      }
+    });
+
+    ninInput.addEventListener("input", () => {
+      ninInput.value = ninInput.value.replace(/\D/g, "").slice(0, 11);
+    });
+    }
+
+    // Verification form
+    const form = document.getElementById("verifyForm");
+    const resultBox = document.getElementById("resultBox");
+    const submitBtn = document.getElementById("submitBtn");
+
+    function showError(message) {
+      resultBox.className = "result show error";
+      resultBox.innerHTML = `
+        <div class="result-head">
+          <strong>Unable to verify</strong>
+          <span>!</span>
+        </div>
+        <p style="margin:10px 0 0; line-height:1.55;">${message}</p>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    if (form) {
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const nin = ninInput.value.trim();
+      const verificationType = document.getElementById("verificationType").value;
+      const consent = document.getElementById("consent").checked;
+
+      if (!/^\d{11}$/.test(nin)) {
+        showError("Please enter a valid 11-digit NIN.");
+        return;
+      }
+
+      if (!consent) {
+        showError("Please confirm consent and lawful authority before continuing.");
+        return;
+      }
+
+      submitBtn.classList.add("loading");
+      submitBtn.disabled = true;
+      resultBox.className = "result";
+
+      try {
+        const response = await fetch("/api/verify", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            nin,
+            verification_type: verificationType,
+            consent
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+          throw new Error(data.message || "Verification request failed.");
+        }
+
+        const result = data.data || {};
+        resultBox.className = "result show";
+        resultBox.innerHTML = `
+          <div class="result-head">
+            <strong>${escapeHtml(data.status)}</strong>
+            <span class="status-pill">VERIFIED</span>
+          </div>
+
+          <div class="result-grid">
+            <div class="result-item">
+              <small>Reference</small>
+              <b>${escapeHtml(data.reference)}</b>
+            </div>
+            <div class="result-item">
+              <small>NIN</small>
+              <b>${escapeHtml(result.nin || "—")}</b>
+            </div>
+            <div class="result-item">
+              <small>Status</small>
+              <b>${escapeHtml(result.identity_status || "—")}</b>
+            </div>
+            <div class="result-item">
+              <small>Verification</small>
+              <b>${escapeHtml(result.verification_type || "—")}</b>
+            </div>
+          </div>
+
+          <p style="margin:14px 0 0; color:#66756f; line-height:1.55; font-size:.83rem;">
+            Verification request completed successfully.
+          </p>
+        `;
+
+        ninInput.value = "";
+      } catch (error) {
+        showError(error.message || "Something went wrong. Please try again.");
+      } finally {
+        submitBtn.classList.remove("loading");
+        submitBtn.disabled = false;
+      }
+    });
+    }
+  </script>
+</body>
+</html>
