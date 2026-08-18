@@ -12,12 +12,12 @@ load_dotenv()
 
 app = Flask(__name__)
 
-# database_url = os.getenv(
-#     "DATABASE_URL",
-#     "postgresql+psycopg://postgres:postgres@localhost:5432/smart_verify"
-# )
+database_url = os.getenv(
+    "DATABASE_URL",
+    "postgresql+psycopg://postgres:postgres@localhost:5432/smart_verify"
+)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv("DATABASE_URL")
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
 
