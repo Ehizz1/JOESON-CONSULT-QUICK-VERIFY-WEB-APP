@@ -1,5 +1,6 @@
-Flask==3.1.1
-Flask-SQLAlchemy==3.1.1
-psycopg[binary]==3.2.9
-python-dotenv==1.1.1
-gunicorn==23.0.0
+Flask
+Flask-SQLAlchemy
+Werkzeug
+python-dotenv
+gunicorn
+psycopg[binary]>=3.2.9
